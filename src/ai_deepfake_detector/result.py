@@ -114,33 +114,33 @@ class DetectorResult:
                     "(confidence {conf:.1f}%)\n"
                     "Evidence: {ev}\n"
                     "Suggest verifying the original source."
-                ).format(conf=self.confidence, ev=self.evidence or "fakeProperty above threshold")
+                ).format(conf=self.confidence, ev=self.evidence or "backend label=1")
             return (
                 "⚠️ 判定：高度疑似 AI 生成（置信度 {conf:.1f}%）\n"
                 "技术依据：{ev}\n"
                 "建议：核实原始出处，不要直接采信"
-            ).format(conf=self.confidence, ev=self.evidence or "fakeProperty 高于阈值")
+            ).format(conf=self.confidence, ev=self.evidence or "后端 label=1")
         if self.verdict == "real":
             if language == "en":
                 return (
                     "✓ Verdict: no AI-generation traces detected "
                     "(confidence {conf:.1f}%)\n"
                     "Evidence: {ev}"
-                ).format(conf=self.confidence, ev=self.evidence or "fakeProperty below threshold")
+                ).format(conf=self.confidence, ev=self.evidence or "backend label=0")
             return (
                 "✓ 判定：未检出 AI 生成痕迹（置信度 {conf:.1f}%）\n"
                 "技术依据：{ev}"
-            ).format(conf=self.confidence, ev=self.evidence or "fakeProperty 低于阈值")
+            ).format(conf=self.confidence, ev=self.evidence or "后端 label=0")
         if self.verdict == "uncertain":
             if language == "en":
                 return (
                     "❓ Verdict: unable to determine (confidence {conf:.1f}%)\n"
                     "Reason: {ev}\nSuggest manual review."
-                ).format(conf=self.confidence, ev=self.evidence or "fakeProperty in uncertainty range")
+                ).format(conf=self.confidence, ev=self.evidence or "label invalid or missing")
             return (
                 "❓ 判定：未能确定真伪（置信度 {conf:.1f}%）\n"
                 "原因：{ev}\n建议：人工复核"
-            ).format(conf=self.confidence, ev=self.evidence or "fakeProperty 处于不确定区间")
+            ).format(conf=self.confidence, ev=self.evidence or "label 无效或缺失")
         if language == "en":
             return "❌ Detection failed: {r}".format(r=self.reason)
         return "❌ 检测失败：{r}".format(r=self.reason)

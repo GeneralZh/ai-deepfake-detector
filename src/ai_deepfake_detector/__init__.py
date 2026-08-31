@@ -1,12 +1,16 @@
 """ai-deepfake-detector: Detect AI-generated / deepfake images and videos.
 
-Based on the v260829 protocol from 国投智能 (Guotou Intelligent).
+Based on the v260829 protocol.
 Supports file upload, URL detection, batch processing, and a mock
 backend for offline development.
 """
 from __future__ import annotations
 
-__version__ = "0.1.0"
+import sys as _sys
+import typing as _typing
+
+__version__ = "0.2.0"
+
 __all__ = [
     "DetectorClient",
     "DetectorResult",
@@ -16,32 +20,16 @@ __all__ = [
     "detect_batch",
     "DataType",
     "Verdict",
+    "__version__",
 ]
 
-# Python 3.7 兼容：Literal / PEP 604 / PEP 585
-import sys as _sys
-import typing as _typing
+# typing.Literal requires Python >= 3.8 (matches requires-python)
+if _sys.version_info >= (3, 8):
+    from typing import Literal as _Literal
 
-Literal = getattr(_typing, "Literal", None)
-if Literal is None:
-    try:
-        from typing_extensions import Literal as _Literal
-        Literal = _Literal
-    except ImportError:
-        Literal = None  # 3.7 fallback
-
-if _sys.version_info >= (3, 9):
-    list = list
-    dict = dict
-else:
-    from typing import List as list, Dict as dict  # noqa: A001
-
-
-# Type aliases (3.7 强校验失败时降级为 str)
-if Literal is not None:
-    DataType = Literal["image", "video"]
-    Verdict = Literal["real", "fake", "uncertain", "error"]
-else:
+    DataType = _Literal["image", "video"]
+    Verdict = _Literal["real", "fake", "uncertain", "error"]
+else:  # pragma: no cover
     DataType = str
     Verdict = str
 

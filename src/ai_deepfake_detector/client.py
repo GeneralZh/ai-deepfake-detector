@@ -1,4 +1,4 @@
-"""DetectorClient: HTTP client for the v260829 protocol.
+"""DetectorClient: HTTP client for the v2 protocol.
 
 Implements two endpoints per the spec:
   - POST /ai/deepfakeApi          multipart/form-data (file upload)
@@ -37,12 +37,10 @@ logging.basicConfig(
 DETECTOR_API_BASE = os.getenv("DETECTOR_API_BASE", "https://aigc.ai300188.cn:9009").rstrip("/")
 DETECTOR_API_KEY = os.getenv("DETECTOR_API_KEY", "")
 DETECTOR_TIMEOUT = float(os.getenv("DETECTOR_TIMEOUT", "60"))
-DETECTOR_THRESHOLD_FAKE = float(os.getenv("DETECTOR_THRESHOLD_FAKE", "70"))
-DETECTOR_THRESHOLD_REAL = float(os.getenv("DETECTOR_THRESHOLD_REAL", "30"))
 
 IMAGE_EXTS = (".jpg", ".jpeg", ".png", ".bmp", ".webp")
 VIDEO_EXTS = (".mp4", ".avi", ".mov", ".mkv")
-MAX_FILE_SIZE_MB = 500
+MAX_FILE_SIZE_MB = 400
 
 
 # ────────────────────────────────────────────────────────────────────
@@ -80,11 +78,15 @@ def _data_type_int(dt):
     return 0 if dt == "image" else 1
 
 
-def _label_to_verdict(label, fake_property, threshold_fake=None, threshold_real=None):
-    # type: (str, float, float, float) -> str
-    if str(label) == "1" and fake_property >= (threshold_fake or DETECTOR_THRESHOLD_FAKE):
+def _label_to_verdict(label, fake_property=None):
+    # type: (str, float) -> str
+    """label 驱动判定："1"→fake，"0"→real，其余→uncertain。
+
+    ``fake_property`` 不参与判定，仅在结果中作为置信度展示。
+    """
+    if str(label) == "1":
         return "fake"
-    if str(label) == "0" and fake_property <= (threshold_real or DETECTOR_THRESHOLD_REAL):
+    if str(label) == "0":
         return "real"
     return "uncertain"
 
@@ -100,7 +102,7 @@ def _build_evidence(face_num, face_info_list, heat_map):
     if heat_map:
         parts.append("附热力图")
     if not parts:
-        parts.append("fakeProperty 数值触发判定")
+        parts.append("依据后端 label 判定")
     return " | ".join(parts)
 
 
@@ -108,9 +110,9 @@ def _build_evidence(face_num, face_info_list, heat_map):
 # Response parsing
 # ────────────────────────────────────────────────────────────────────
 
-def parse_response(data, threshold_fake=None, threshold_real=None):
-    # type: (dict, float, float) -> DetectorResult
-    """Parse the raw v260829 protocol response.
+def parse_response(data):
+    # type: (dict) -> DetectorResult
+    """Parse the raw v2 protocol response.
 
     Handles:
       - HTTP business error (``status != 200``)
@@ -124,7 +126,7 @@ def parse_response(data, threshold_fake=None, threshold_real=None):
         return DetectorResult(
             verdict="error",
             confidence=0,
-            reason="鉴真业务错误 {s}: {m}".format(s=biz_status, m=msg),
+            reason="检测错误 {s}: {m}".format(s=biz_status, m=msg),
             raw=data,
         )
 
@@ -148,7 +150,7 @@ def parse_response(data, threshold_fake=None, threshold_real=None):
     heat_map = result.get("heatMapBase64", "")
 
     return DetectorResult(
-        verdict=_label_to_verdict(label, fake_property, threshold_fake, threshold_real),
+        verdict=_label_to_verdict(label, fake_property),
         confidence=fake_property,
         evidence=_build_evidence(face_num, face_info_list, heat_map),
         key=result.get("key", ""),
@@ -165,7 +167,7 @@ def parse_response(data, threshold_fake=None, threshold_real=None):
 # ────────────────────────────────────────────────────────────────────
 
 class DetectorClient:
-    """Async HTTP client for the v260829 protocol.
+    """Async HTTP client for the v2 protocol.
 
     Example:
         >>> import asyncio
@@ -301,15 +303,15 @@ def _handle_http_response(r):
     """Unified HTTP status + business code handling."""
     if r.status_code == 401:
         return DetectorResult(verdict="error", confidence=0,
-                              reason="鉴真 API Key 无效或缺失（401）")
+                              reason="美亚鉴真 API Key 无效或缺失（401）")
     if r.status_code == 429:
         return DetectorResult(
             verdict="error", confidence=0,
-            reason="鉴真 API 限流（429，每分钟 60 次/每天 1000 次）",
+            reason="美亚鉴真 API 限流（429，每分钟 60 次/每天 1000 次）",
         )
     if r.status_code >= 500:
         return DetectorResult(verdict="error", confidence=0,
-                              reason="鉴真服务异常 HTTP {s}".format(s=r.status_code))
+                              reason="美亚鉴真服务异常 HTTP {s}".format(s=r.status_code))
 
     try:
         data = r.json()

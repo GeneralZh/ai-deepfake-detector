@@ -229,17 +229,12 @@ HTTP Status: **200**（业务错误，**注意 status 字段是 400**）
 
 ## 七、本项目判定逻辑
 
-本项目客户端将后端响应归一化为以下判定（可在 `.env` 中调整阈值）：
+本项目客户端按后端 `label` 归一化判定：
 
-| 后端响应                                  | 归一化 verdict  |
-|-------------------------------------------|------------------|
-| `label="1"` 且 `fakeProperty ≥ 70`        | `fake`           |
-| `label="0"` 且 `fakeProperty ≤ 30`        | `real`           |
-| 其他组合                                    | `uncertain`      |
+| 后端响应      | 归一化 verdict  |
+|---------------|------------------|
+| `label="1"`   | `fake`           |
+| `label="0"`   | `real`           |
+| 其他/缺失     | `uncertain`      |
 
-可通过环境变量调整：
-
-```bash
-DETECTOR_THRESHOLD_FAKE=70.0   # 大于此值且 label=1 → fake
-DETECTOR_THRESHOLD_REAL=30.0   # 小于此值且 label=0 → real
-```
+`fakeProperty`（0-100）不参与判定，仅在结果中作为 `confidence` 参考值展示。

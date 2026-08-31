@@ -2,7 +2,7 @@
 
 Implements the v260829 protocol with deterministic responses:
 
-  - URL hash buckets to fake / real / uncertain
+  - URL hash buckets to fake / real / uncertain (uncertain = invalid label "2")
   - URL keyword triggers: auth-fail / rate-limit / boom / bad-json
 
 Run as:
@@ -75,7 +75,7 @@ def _bucket_to_payload(file_url):
     return {
         "key": str(uuid.uuid4()),
         "fakeProperty": 45.0 + (hash(file_url) % 10),  # 45-54
-        "label": "0",
+        "label": "2",  # invalid label → client verdict = uncertain
         "faceNum": 0,
         "faceInfoList": [],
         "heatMapBase64": "",

@@ -36,20 +36,17 @@ class TestInferDataType:
 
 class TestLabelToVerdict:
     @pytest.mark.parametrize("label,fp,expected", [
-        ("1", 95.0, "fake"),       # label=1 + high fp
-        ("1", 75.0, "fake"),       # label=1 + just above threshold
-        ("1", 65.0, "uncertain"),   # label=1 + below fake threshold
-        ("0", 5.0, "real"),        # label=0 + low fp
-        ("0", 25.0, "real"),       # label=0 + just below threshold
-        ("0", 35.0, "uncertain"),  # label=0 + above real threshold
+        ("1", 95.0, "fake"),       # label=1 → fake (fp is display-only)
+        ("1", 65.0, "fake"),       # label=1 → fake even with mid fp
+        ("1", 0.0, "fake"),        # label=1 → fake
+        ("0", 5.0, "real"),        # label=0 → real
+        ("0", 35.0, "real"),       # label=0 → real even with mid fp
+        ("0", 99.0, "real"),       # label=0 → real
         ("2", 50.0, "uncertain"),  # invalid label
+        ("", 50.0, "uncertain"),   # missing label
     ])
-    def test_thresholds(self, label, fp, expected):
+    def test_labels(self, label, fp, expected):
         assert _label_to_verdict(label, fp) == expected
-
-    def test_custom_thresholds(self):
-        # Higher fake threshold → 85% should be uncertain, not fake
-        assert _label_to_verdict("1", 85.0, threshold_fake=90.0) == "uncertain"
 
 
 class TestParseResponse:
@@ -78,7 +75,7 @@ class TestParseResponse:
             },
         }
         r = parse_response(data)
-        assert r.verdict == "uncertain"  # 50.0 is in middle range
+        assert r.verdict == "real"  # label=0 → real (fp=50 is display-only)
         assert r.face_num is None
         assert r.face_info_list == []
 

@@ -141,8 +141,6 @@ asyncio.run(main())
 | `DETECTOR_API_BASE`        | `https://aigc.ai300188.cn:9009`        | 鉴真后端 base URL              |
 | `DETECTOR_API_KEY`         | (必填)                                 | 鉴真 API Key（≥32 字符）       |
 | `DETECTOR_TIMEOUT`         | `60`（秒）                             | HTTP 请求超时                  |
-| `DETECTOR_THRESHOLD_FAKE`  | `70.0`                                 | fake 判定阈值（label=1 且 fp ≥ 此值 → fake） |
-| `DETECTOR_THRESHOLD_REAL`  | `30.0`                                 | real 判定阈值（label=0 且 fp ≤ 此值 → real） |
 | `LOG_LEVEL`                | `INFO`                                 | Python logging 级别            |
 
 ---

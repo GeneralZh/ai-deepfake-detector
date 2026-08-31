@@ -130,10 +130,11 @@ timestamp       long   毫秒级时间戳
 
 ---
 
-## 本项目判定阈值（可调）
+## 本项目判定规则
 
 ```
-- label="1" 且 fakeProperty ≥ DETECTOR_THRESHOLD_FAKE (默认 70) → verdict=fake
-- label="0" 且 fakeProperty ≤ DETECTOR_THRESHOLD_REAL (默认 30) → verdict=real
-- 其他 → verdict=uncertain（需人工复核）
+- label="1" → verdict=fake
+- label="0" → verdict=real
+- 其他（label 无效或缺失）→ verdict=uncertain（需人工复核）
+- fakeProperty 不参与判定，仅作为 confidence 参考值展示
 ```
