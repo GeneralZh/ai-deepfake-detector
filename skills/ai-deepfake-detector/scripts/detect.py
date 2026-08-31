@@ -39,7 +39,7 @@ def _ensure_importable():
 
 
 def main():
-    parser = argparse.ArgumentParser(description="AI 深伪检测（鉴真 v260829 协议）")
+    parser = argparse.ArgumentParser(description="AI 深伪检测（鉴真 Meiya PICO AI Detection V2 协议）")
     parser.add_argument("target", help="本地文件路径 或 公网 URL")
     parser.add_argument("--type", choices=["image", "video", "auto"], default="auto",
                         help="数据类型（默认按扩展名推断）")

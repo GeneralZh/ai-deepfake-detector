@@ -1,6 +1,6 @@
 """ai-deepfake-detector: Detect AI-generated / deepfake images and videos.
 
-Based on the v260829 protocol.
+Based on the Meiya PICO AI Detection V2 protocol.
 Supports file upload, URL detection, batch processing, and a mock
 backend for offline development.
 """

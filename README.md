@@ -1,8 +1,8 @@
 # ai-deepfake-detector
 
-> Detect AI-generated / deepfake images and videos via the **v260829** protocol.
+> Detect AI-generated / deepfake images and videos via the **Meiya PICO AI Detection V2** protocol.
 >
-> 基于 v260829 协议的图片/视频 AI 生成检测客户端。
+> 基于 Meiya PICO AI Detection V2 协议的图片/视频 AI 生成检测客户端。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![CI](https://github.com/jack/ai-deepfake-detector/actions/workflows/test.yml/badge.svg)](https://github.com/jack/ai-deepfake-detector/actions/workflows/test.yml)
@@ -18,7 +18,7 @@
 
 ### What is this?
 
-A Python client for the **国投智能 (Guotou Intelligent) deepfake detection API** (protocol `v260829`).
+A Python client for the **Meiya PICO Deepfake and AI-Generated Image and Video detection API** (protocol `Meiya PICO AI Detection V2`).
 
 - 📷 **Image detection**: detect AI-generated faces, GAN artefacts, photoshop tampering
 - 🎬 **Video detection**: detect deepfake videos (face swap, expression manipulation, etc.)
@@ -117,7 +117,7 @@ DETECTOR_TIMEOUT=60
 
 ### Documentation
 
-- **[Protocol details](docs/protocol.md)** — full v260829 spec
+- **[Protocol details](docs/protocol.md)** — full Meiya PICO AI Detection V2 spec
 - **[API reference](docs/api.md)** — sync + async API docs
 - **[Response examples](docs/response_examples.md)** — all response shapes
 - **[Contributing](CONTRIBUTING.md)** — dev setup, tests, PR process
@@ -139,7 +139,7 @@ MIT — see [LICENSE](LICENSE).
 
 ### 这是什么？
 
-国投智能鉴真 API（协议 v260829）的 Python 客户端。
+国投智能鉴真 API（协议 Meiya PICO AI Detection V2）的 Python 客户端。
 
 - 📷 **图片检测**：识别 AI 生成人脸、GAN 伪影、PS 篡改
 - 🎬 **视频检测**：识别深度伪造视频（换脸、表情操控等）
@@ -241,7 +241,7 @@ DETECTOR_TIMEOUT=60
 
 ### 文档
 
-- **[协议详情](docs/protocol.md)** — v260829 完整规范
+- **[协议详情](docs/protocol.md)** — Meiya PICO AI Detection V2 完整规范
 - **[API 参考](docs/api.md)** — 同步 + 异步 API
 - **[响应样例](docs/response_examples.md)** — 所有响应格式
 - **[贡献指南](CONTRIBUTING.md)** — 开发环境、测试、PR 流程
@@ -265,6 +265,6 @@ If this project helped you, a ⭐ would be appreciated!
 
 ## Acknowledgments
 
-- 协议依据：《深伪_接口文档_v260829.pdf》
+- 协议依据：《深伪_接口文档_Meiya PICO AI Detection V2.pdf》
 - 技能格式：[AgentSkills](https://agentskills.io/) · [OpenClaw Skills](https://docs.openclaw.ai/tools/creating-skills)
 - 问题反馈请走 [GitHub Issues](https://github.com/jack/ai-deepfake-detector/issues)

@@ -78,8 +78,8 @@ def _data_type_int(dt):
     return 0 if dt == "image" else 1
 
 
-def _label_to_verdict(label, fake_property=None):
-    # type: (str, float) -> str
+def _label_to_verdict(label):
+    # type: (str) -> str    
     """label 驱动判定："1"→fake，"0"→real，其余→uncertain。
 
     ``fake_property`` 不参与判定，仅在结果中作为置信度展示。
@@ -150,7 +150,7 @@ def parse_response(data):
     heat_map = result.get("heatMapBase64", "")
 
     return DetectorResult(
-        verdict=_label_to_verdict(label, fake_property),
+        verdict=_label_to_verdict(label),
         confidence=fake_property,
         evidence=_build_evidence(face_num, face_info_list, heat_map),
         key=result.get("key", ""),

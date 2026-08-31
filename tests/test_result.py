@@ -30,7 +30,7 @@ class TestDetectorResult:
         assert r.verdict == "error"
         assert r.confidence == 0.0
         assert r.evidence == ""
-        assert r.model == "v260829"
+        assert r.model == "Meiya PICO AI Detection V2"
         assert r.reason == ""
         assert r.face_num is None
         assert r.face_info_list == []

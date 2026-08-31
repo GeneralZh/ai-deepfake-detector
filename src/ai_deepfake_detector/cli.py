@@ -15,7 +15,7 @@ from pathlib import Path
 def main():
     parser = argparse.ArgumentParser(
         prog="ai-deepfake-detect",
-        description="AI 深伪检测 CLI（基于 v260829 协议）",
+        description="AI 深伪检测 CLI（基于 Meiya PICO AI Detection V2 协议）",
     )
     parser.add_argument("target", help="本地文件路径 或 公网 URL")
     parser.add_argument(

@@ -1,6 +1,6 @@
 """DetectorResult: unified output dataclass.
 
-Wraps the raw v260829 protocol response into a normalized
+Wraps the raw Meiya PICO AI Detection V2 protocol response into a normalized
 ``verdict`` + ``confidence`` + ``evidence`` triple, plus optional
 metadata for face boxes and heatmap (PNG base64).
 """
@@ -38,7 +38,7 @@ class DetectorResult:
         verdict: One of ``"real"``, ``"fake"``, ``"uncertain"``, ``"error"``.
         confidence: 0-100 (the ``fakeProperty`` field from the protocol).
         evidence: Short human-readable evidence summary.
-        model: Backend model version (e.g. ``"v260829"``).
+        model: Backend model version (e.g. ``"Meiya PICO AI Detection V2"``).
         reason: Populated only when ``verdict == "error"``.
         key: Backend UUID for this detection.
         label: Raw protocol label ("0" or "1").
@@ -53,7 +53,7 @@ class DetectorResult:
         verdict="error",
         confidence=0.0,
         evidence="",
-        model="v260829",
+        model="Meiya PICO AI Detection V2",
         reason="",
         key="",
         label="",

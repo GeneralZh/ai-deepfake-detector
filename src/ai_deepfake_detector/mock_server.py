@@ -1,6 +1,6 @@
 """Mock backend for offline development.
 
-Implements the v260829 protocol with deterministic responses:
+Implements the Meiya PICO AI Detection V2 protocol with deterministic responses:
 
   - URL hash buckets to fake / real / uncertain (uncertain = invalid label "2")
   - URL keyword triggers: auth-fail / rate-limit / boom / bad-json
@@ -33,7 +33,7 @@ logging.basicConfig(
 )
 log = logging.getLogger("mock-deepfake")
 
-app = FastAPI(title="Mock Deepfake Detector", version="mock-v260829")
+app = FastAPI(title="Mock Deepfake Detector", version="mock-Meiya PICO AI Detection V2")
 
 
 def _bucket(file_url):
@@ -106,7 +106,7 @@ def _check_errors(file_url):
 
 @app.get("/health")
 async def health():
-    return {"status": "ok", "service": "mock-deepfake-detector", "version": "v260829-mock"}
+    return {"status": "ok", "service": "mock-deepfake-detector", "version": "Meiya PICO AI Detection V2-mock"}
 
 
 @app.post("/ai/deepfakeApi")
@@ -160,7 +160,7 @@ async def detect_url_endpoint(request: Request):
 def main():
     """Start the mock server on 127.0.0.1:8768."""
     import uvicorn
-    parser = argparse.ArgumentParser(description="Mock v260829 backend")
+    parser = argparse.ArgumentParser(description="Mock Meiya PICO AI Detection V2 backend")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8768)
     args = parser.parse_args()

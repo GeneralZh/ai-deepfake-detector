@@ -110,7 +110,7 @@ asyncio.run(main())
 | `verdict`         | str             | `"fake"` / `"real"` / `"uncertain"` / `"error"` |
 | `confidence`      | float           | 0-100                                      |
 | `evidence`        | str             | 简短技术依据（如"检测到 1 张人脸，其中 1 张疑似伪造"） |
-| `model`           | str             | 后端模型版本（默认 `"v260829"`）            |
+| `model`           | str             | 后端模型版本（默认 `"Meiya PICO AI Detection V2"`）            |
 | `reason`          | str             | 仅当 `verdict == "error"` 时有值            |
 | `key`             | str             | 后端 UUID                                  |
 | `label`           | str             | 原始协议 label（`"0"`/`"1"`）               |

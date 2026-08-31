@@ -1,6 +1,6 @@
 # 响应样例
 
-完整的 v260829 协议响应样例（从 `深伪_接口文档_v260829.pdf` 提取）。
+完整的 Meiya PICO AI Detection V2 协议响应样例（从 `Meiya PICO AI Detection V2.pdf` 提取）。
 
 ---
 

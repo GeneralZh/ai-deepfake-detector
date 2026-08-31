@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "ai-deepfake-detector"
 version = "0.2.0"
-description = "Detect AI-generated / deepfake images and videos via the v260829 protocol"
+description = "Detect AI-generated / deepfake images and videos via the Meiya PICO AI Detection V2 protocol"
 readme = "README.md"
 license = {file = "LICENSE"}
 requires-python = ">=3.8"
@@ -14,7 +14,7 @@ authors = [
 ]
 keywords = [
     "deepfake", "ai-detection", "aigc", "image-authenticity",
-    "video-authenticity", "multimodal", "v260829",
+    "video-authenticity", "multimodal", "Meiya PICO AI Detection V2",
 ]
 classifiers = [
     "Development Status :: 3 - Alpha",

@@ -1,6 +1,6 @@
 """AI 深伪检测 Web 服务。
 
-上传本地图片/视频 或 提交公网链接 → 调用鉴真 API（v260829 协议）→ 返回判定结果。
+上传本地图片/视频 或 提交公网链接 → 调用鉴真 API（Meiya PICO AI Detection V2 协议）→ 返回判定结果。
 
 Usage:
     ai-deepfake-web                     # 默认 127.0.0.1:8765
@@ -190,7 +190,7 @@ details{margin-top:14px}pre{background:#0f172a;color:#dbeafe;padding:14px;border
 </head>
 <body>
 <div class="wrap">
-  <h1>AI 深伪检测 <span>· 鉴真 v260829</span></h1>
+  <h1>AI 深伪检测 <span>· Meiya PICO AI Detection V2</span></h1>
   <div class="sub">上传图片/视频或粘贴公网链接，检测是否为 AI 深度伪造内容。判定规则：label=1 伪造 · label=0 真实 · 其他 存疑（fakeProperty 仅作置信度参考）</div>
 
   <div class="card">

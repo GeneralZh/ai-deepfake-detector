@@ -1,6 +1,6 @@
 ---
 name: ai-deepfake-detector
-description: Detect AI-generated or deepfake images and videos via the v260829 API. Use when a user asks whether a photo, screenshot, or video is AI-generated.
+description: Detect AI-generated or deepfake images and videos via the Meiya PICO AI Detection V2 API. Use when a user asks whether a photo, screenshot, or video is AI-generated.
 license: MIT
 metadata:
   version: 0.2.0
@@ -25,7 +25,7 @@ metadata:
 
 # AI 深伪检测（ai-deepfake-detector）
 
-检测图片/视频是否为 AI 生成、换脸或篡改内容，基于鉴真 v260829 协议。
+检测图片/视频是否为 AI 生成、换脸或篡改内容，基于鉴真 Meiya PICO AI Detection V2 协议。
 
 ## 何时使用
 

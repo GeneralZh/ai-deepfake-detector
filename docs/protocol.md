@@ -1,6 +1,6 @@
-# 协议说明 · v260829
+# 协议说明 · Meiya PICO AI Detection V2
 
-本文档摘录《深伪_接口文档_v260829.pdf》的核心协议要点，完整细节以原 PDF 为准。
+本文档是 Meiya PICO AI Detection V2 接口文档的核心协议要点。
 
 ## 接口概述
 
@@ -133,7 +133,7 @@ URL:    https://aigc.ai300188.cn:9009/ai/deepfakeApi/urlDetect
 | `data`            | object | 样本检测结果                      | 包含多个字段                            |
 | ├─ `key`          | string | 数据唯一标识                      | UUID 格式                               |
 | ├─ `label`        | string | 样本伪造标签                      | `"0"` = 真实；`"1"` = 伪造             |
-| ├─ `fakeProperty` | float  | 伪造置信度 0-100                  | 保留两位小数                            |
+| ├─ `fakeProperty` | float  | 置信度 0-100                  | 保留两位小数                            |
 | ├─ `faceNum`      | int    | 人脸数量                          | 图片可能返回；无检测到/视频时为 `null`  |
 | ├─ `faceInfoList` | array  | 人脸详细信息列表                  | 见下方说明；无检测到/视频时为 `null`    |
 | └─ `heatMapBase64`| string | PS 篡改热力图（base64 PNG）       | 仅图片 PS 模型检出 fake 时返回          |

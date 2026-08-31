@@ -35,18 +35,14 @@ class TestInferDataType:
 
 
 class TestLabelToVerdict:
-    @pytest.mark.parametrize("label,fp,expected", [
-        ("1", 95.0, "fake"),       # label=1 → fake (fp is display-only)
-        ("1", 65.0, "fake"),       # label=1 → fake even with mid fp
-        ("1", 0.0, "fake"),        # label=1 → fake
-        ("0", 5.0, "real"),        # label=0 → real
-        ("0", 35.0, "real"),       # label=0 → real even with mid fp
-        ("0", 99.0, "real"),       # label=0 → real
-        ("2", 50.0, "uncertain"),  # invalid label
-        ("", 50.0, "uncertain"),   # missing label
+    @pytest.mark.parametrize("label,expected", [
+        ("1", "fake"),       # label=1 → fake (fakeProperty is display-only)
+        ("0", "real"),       # label=0 → real
+        ("2", "uncertain"),  # invalid label
+        ("", "uncertain"),   # missing label
     ])
-    def test_labels(self, label, fp, expected):
-        assert _label_to_verdict(label, fp) == expected
+    def test_labels(self, label, expected):
+        assert _label_to_verdict(label) == expected
 
 
 class TestParseResponse:
@@ -89,7 +85,7 @@ class TestParseResponse:
         data = {"status": 200, "message": "success", "data": None}
         r = parse_response(data)
         # status==200 but no data → falls through, fake_property=0, label=""
-        # _label_to_verdict("", 0) → "uncertain" (default fallback)
+        # _label_to_verdict("") → "uncertain" (default fallback)
         assert r.verdict in ("uncertain", "real")
         assert r.confidence == 0.0
 

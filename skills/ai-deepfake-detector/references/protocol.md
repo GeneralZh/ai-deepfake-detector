@@ -1,4 +1,4 @@
-# 鉴真协议速查 · v260829
+# 鉴真协议速查 · Meiya PICO AI Detection V2
 
 > 完整版见仓库 `docs/protocol.md`；本文为 Agent Skill 自包含摘要。
 
